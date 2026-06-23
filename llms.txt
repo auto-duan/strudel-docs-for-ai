@@ -1,0 +1,59 @@
+# Strudel Docs for AI — Index
+
+> AI-optimized reference for writing Strudel (strudel.cc) code.
+> 111 functions documented, one file each. All examples verified against
+> official sources (https://strudel.cc/) unless a file is marked otherwise.
+
+## Quick orientation
+
+Strudel is a browser-based live-coding language for music (a JavaScript port of
+TidalCycles). Code is built from patterns: strings of "mini-notation" passed to
+functions like `s()`, `note()`, and `n()`, then transformed with chained
+`.method()` calls. To write correct code, read `cheatsheet.md` first for syntax,
+then `gotchas.md` to avoid the common traps, and dip into `functions/` for exact
+signatures and per-function caveats. `index.json` is the machine-readable
+manifest (names, signatures, aliases, categories) — query it to check whether a
+function exists and what it is called before writing code.
+
+## Files
+
+- index.json — machine-readable manifest of all 111 functions + alias map; read first to resolve names/signatures
+- cheatsheet.md — high-density syntax reference
+- gotchas.md — common mistakes and counterintuitive behaviors
+- mini-notation/README.md — complete mini-notation DSL reference
+- functions/ — per-function docs (one file per function), grouped by category
+- patterns/ — complete runnable Strudel examples
+- _meta/SOURCES.md — official source pages and fetch dates
+- _meta/TEMPLATE.md — the shared file template
+
+## Function categories (111 total)
+
+- transform/ — 48 functions: time/structure/conditional/randomness transforms
+  almostAlways almostNever always choose chooseCycles chunk chunkBack clip degrade degradeBy early echo echoWith euclid euclidLegato euclidRot every fast fastChunk firstOf hush invert jux juxBy lastOf late layer mask never off often ply rarely reset restart rev slow someCycles someCyclesBy sometimes sometimesBy struct superimpose undegrade undegradeBy wchoose wchooseCycles when
+- sound/ — 32 functions: effects, filters, ADSR, sample playback params
+  adsr attack begin bpf bpq coarse crush decay delay delayfeedback delaytime distort end freq gain hpf hpq loop loopBegin loopEnd lpf lpq note pan release room roomsize shape sound speed sustain vowel
+- signal/ — 10 functions: LFOs and random generators (continuous 0..1 signals)
+  brand brandBy cosine irand perlin rand saw sine square tri
+- tonal/ — 11 functions: pitch, scales, chords, voicing
+  anchor chord dict mode n note rootNotes scale scaleTranspose transpose voicing
+- sample/ — 5 functions: sample loading and selection
+  bank n s samples soundAlias
+- structure/ — 5 functions: pattern creation and combination
+  arrange cat seq stack stepcat
+
+## Key concepts
+
+- Mini-notation lives inside double quotes `"..."` or backticks; single quotes are NOT parsed.
+- Events in a sequence split the cycle's time evenly; `[ ]` subdivides one slot, `< >` alternates one value per cycle, `,` stacks a chord.
+- `stack` plays patterns simultaneously; `cat`/`seq` play them one after another — this distinction drives most composition.
+- Transforms chain with `.method()`; `fast`/`slow`/`rev`/`ply`/`off`/`every` reshape time and structure but do not change pitch.
+- Continuous signals (`sine`, `saw`, `rand`, `perlin`) output 0..1 and must be `.segment(n)`'d to make events, or used to modulate params like `.lpf()`/`.gain()`.
+- Pitch comes from `note` (absolute names) or `n` + `scale` (scale degrees); scales use `root:type` form (e.g. `"C:minor"`).
+- Effects are params in the chain: `gain`, `pan`, `lpf`/`cutoff`, `hpf`, `room`, `delay`, `speed`, plus ADSR (`attack`/`decay`/`sustain`/`release`).
+- Many functions have short aliases (`cutoff`→`lpf`, `sound`→`s`, `density`→`fast`, …); see the `aliases` map in index.json.
+
+## Source of truth
+
+Docs: https://strudel.cc/ · Repository: https://codeberg.org/uzu/strudel
+Every function file carries a `source:` field and a `status:` field
+(verified / needs-verification). Do not trust anything not traceable to these.
